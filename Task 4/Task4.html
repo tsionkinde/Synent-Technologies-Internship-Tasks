@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FashionHub Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#111;
+    padding:15px 20px;
+    color:white;
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:22px;
+    color:#ff3b3b;
+    font-weight:bold;
+}
+
+
+.nav-links{
+    display:flex;
+    gap:20px;
+    list-style:none;
+}
+
+.nav-links li{
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:white;
+    font-size:14px;
+}
+
+.nav-links li:hover{
+    color:#ff3b3b;
+}
+
+
+.hamburger{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+}
+
+.hamburger span{
+    width:25px;
+    height:3px;
+    background:white;
+    margin:4px;
+}
+
+
+.hero{
+    height:60vh;
+    background:url('https://images.unsplash.com/photo-1521335629791-ce4aec67dd49') center/cover;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:45px;
+    background:rgba(0,0,0,0.5);
+    padding:10px 20px;
+}
+
+
+.products{
+    padding:40px 20px;
+    text-align:center;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:10px;
+}
+
+.card p{
+    color:#ff3b3b;
+    font-weight:bold;
+    padding-bottom:10px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .nav-links{
+        position:absolute;
+        top:60px;
+        right:0;
+        background:#111;
+        flex-direction:column;
+        width:200px;
+        display:none;
+        padding:20px;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .hamburger{
+        display:flex;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="navbar">
+    <div class="logo">FashionHub</div>
+
+    <ul class="nav-links" id="menu">
+        <li onclick="showCategory('men')">👕 Men</li>
+        <li onclick="showCategory('women')">👗 Women</li>
+        <li onclick="showCategory('kids')">🧒 Kids</li>
+        <li onclick="showCategory('shoes')">👟 Shoes</li>
+    </ul>
+
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+
+<div class="hero">
+    <h1>Modern Fashion Store</h1>
+</div>
+
+
+<div class="products">
+    <h2 id="title">Men Collection</h2>
+    <div class="grid" id="productGrid"></div>
+</div>
+
+<script>
+
+
+const data = {
+    men: [
+        {img:"https://images.unsplash.com/photo-1520975916090-3105956dac38", name:"Men Jacket", price:"$59"},
+        {img:"mentshirt.jpg", name:"Men Shirt", price:"$29"},
+        {img:"casualwear.jpg", name:"Casual Wear", price:"$39"}
+    ],
+    women: [
+        {img:"elegant dress.jpg", name:"Elegant Dress", price:"$79"},
+        {img:"summeroutfit.jpg", name:"Summer Outfit", price:"$49"},
+        {img:"fashion set.jpg", name:"Fashion Set", price:"$69"}
+    ],
+    kids: [
+        {img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea", name:"Kids Outfit", price:"$35"},
+        {img:"babyset.jpg", name:"Baby Set", price:"$25"},
+        {img:"kidscasualwear.jpg", name:"Casual Kids Wear", price:"$30"}
+    ],
+    shoes: [
+        {img:"running shoes.avif", name:"Running Shoes", price:"$89"},
+        {img:"sneaker.jpg", name:"Sneakers", price:"$99"},
+        {img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff", name:"Sport Shoes", price:"$79"}
+    ]
+};
+
+
+function showCategory(category){
+    const grid = document.getElementById("productGrid");
+    const title = document.getElementById("title");
+
+    grid.innerHTML = "";
+
+    title.innerText = category.charAt(0).toUpperCase() + category.slice(1) + " Collection";
+
+    data[category].forEach(item=>{
+        grid.innerHTML += `
+            <div class="card">
+                <img src="${item.img}">
+                <h3>${item.name}</h3>
+                <p>${item.price}</p>
+            </div>
+        `;
+    });
+}
+
+
+showCategory("men");
+
+
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>

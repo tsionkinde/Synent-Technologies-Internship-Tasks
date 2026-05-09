@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltTech | Future of Electronics</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --white: #ffffff;
+            --accent: #fbbf24;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--primary); }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-left: 30px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+       
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 60px 8%;
+            background: radial-gradient(circle at top right, #f1f5f9, #ffffff);
+            min-height: 85vh;
+            gap: 40px;
+        }
+
+        .hero-content { flex: 1; }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 18px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+       
+        .hero-image img {
+            width: 100%;
+            max-width: 600px;
+            filter: drop-shadow(0 20px 50px rgba(0,0,0,0.1));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+       
+        .features { padding: 100px 8%; text-align: center; }
+
+        .features h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.4s;
+            border: 1px solid #eef2f6;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .feature-img-container {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        
+        .feature-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .feature-card:hover .feature-img-container img {
+            transform: scale(1.1);
+        }
+
+        .feature-text { padding: 30px; text-align: left; }
+
+        .feature-text h3 { margin-bottom: 10px; font-size: 1.4rem; }
+
+        .feature-text p { color: var(--gray); font-size: 0.95rem; }
+
+        
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 80px 8% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 { margin-bottom: 25px; color: var(--white); }
+
+        .footer-col ul { list-style: none; }
+
+        .footer-col ul li { margin-bottom: 12px; }
+
+        .footer-col ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover { color: var(--white); }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 30px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 40px; }
+            .hero-content p { margin: 0 auto 2.5rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Volt<span>Tech</span></a>
+        <nav>
+            <a href="#features">Innovation</a>
+            <a href="#">Products</a>
+            <a href="#">Support</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Sound, <br>Zero Noise.</h1>
+            <p>Elevate your audio experience with the new Volt-X Pro. Featuring industry-leading cancellation and 40-hour battery life.</p>
+            <a href="#" class="btn">Explore Product</a>
+        </div>
+        <div class="hero-image">
+            
+            <img src="headset.avif" alt="Volt-X Headphones">
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Engineered for Perfection</h2>
+        <div class="features-grid">
+            
+            <div class="feature-card">
+                <div class="feature-img-container">
+                    
+                    <img src="airpod.webp" alt="Audio Quality">
+                </div>
+                <div class="feature-text">
+                    <h3>Spatial Audio</h3>
+                    <p>Immerse yourself in theater-like sound that surrounds you from every direction.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-img-container">
+                    <!-- IMAGE TYPE: Lifestyle/Usage -->
+                    <img src="ultra.avif" alt="Performance">
+                </div>
+                <div class="feature-text">
+                    <h3>Ultra Performance</h3>
+                    <p>Powered by the V2 Silicon chip for seamless connectivity and zero latency.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-img-container">
+                    <!-- IMAGE TYPE: Material/Design -->
+                    <img src="aluminum.png" alt="Design">
+                </div>
+                <div class="feature-text">
+                    <h3>Refined Design</h3>
+                    <p>Crafted with aerospace-grade aluminum and premium memory foam cushions.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>VoltTech Global</h4>
+                <p>We are dedicated to pushing the boundaries of what is possible in consumer electronics. Our mission is to integrate technology seamlessly into your lifestyle.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Audio Series</a></li>
+                    <li><a href="#">Computing</a></li>
+                    <li><a href="#">Smart Home</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 VoltTech Electronics. Designed for Excellence.
+        </div>
+    </footer>
+
+</body>
+</html>
